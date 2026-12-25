@@ -531,3 +531,7 @@
 2026-12-24T06:24:31Z STATE=IDLE supply=639526648 floor=300000000 buffer=7500000 trigger=307500000 cur_fee=150bps up_fee=n/abps vault_raw=0 mint_withheld=0
 2026-12-24T18:57:44Z STATE=IDLE supply=639526648 floor=300000000 buffer=7500000 trigger=307500000 cur_fee=150bps up_fee=n/abps vault_raw=0 mint_withheld=0
 2026-12-25T06:29:18Z STATE=IDLE supply=639526648 floor=300000000 buffer=7500000 trigger=307500000 cur_fee=150bps up_fee=n/abps vault_raw=0 mint_withheld=0
+2026-12-25T18:51:17Z STATE=HARVEST_SPLIT supply=639526648 floor=300000000 buffer=7500000 trigger=307500000 cur_fee=150bps up_fee=n/abps vault_raw=0 mint_withheld=0
+2026-12-25T18:51:27Z HARVEST_SPLIT harvest ok withdraw_sig=4XyMupLgBBdDGCxiqz6cUULZjEBPrUF5jsSiyuhRVYYjKAiw9DPeLwNcc2ZvXxPkChNKBDvK8Bemb6tyWWndSMKP
+2026-12-25T18:51:27Z HARVEST_SPLIT planned total=455066872313155 dev_cut=151688957437718 (rounding favors burn)
+2026-12-25T18:51:39Z HARVEST_SPLIT ok total=455066872313155 burn=303377914875437 dev=151688957437718 burn_sig=3UNR9DekwthrhYL2gzAatWSTk6pJ4QBAHytYT4wfEqUUAbRRibTyt1kpbTC5KrfgyqWDoD5z5HcgZD4bVJHmHPZt dev_sig=43bu86mM6jqGnfMv15SqJVXA7VVpPhjruuR8t36W8G9HoKncEyXScsW4bnAnvMWRei5y3UyxTTYXY3ou55xNQ9H6 new_supply=639223270.880381056
