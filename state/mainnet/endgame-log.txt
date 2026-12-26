@@ -535,3 +535,8 @@
 2026-12-25T18:51:27Z HARVEST_SPLIT harvest ok withdraw_sig=4XyMupLgBBdDGCxiqz6cUULZjEBPrUF5jsSiyuhRVYYjKAiw9DPeLwNcc2ZvXxPkChNKBDvK8Bemb6tyWWndSMKP
 2026-12-25T18:51:27Z HARVEST_SPLIT planned total=455066872313155 dev_cut=151688957437718 (rounding favors burn)
 2026-12-25T18:51:39Z HARVEST_SPLIT ok total=455066872313155 burn=303377914875437 dev=151688957437718 burn_sig=3UNR9DekwthrhYL2gzAatWSTk6pJ4QBAHytYT4wfEqUUAbRRibTyt1kpbTC5KrfgyqWDoD5z5HcgZD4bVJHmHPZt dev_sig=43bu86mM6jqGnfMv15SqJVXA7VVpPhjruuR8t36W8G9HoKncEyXScsW4bnAnvMWRei5y3UyxTTYXY3ou55xNQ9H6 new_supply=639223270.880381056
+2026-12-26T06:15:29Z STATE=HARVEST_SPLIT supply=639223270 floor=300000000 buffer=225122 trigger=300225122 cur_fee=150bps up_fee=n/abps vault_raw=0 mint_withheld=0
+2026-12-26T06:15:47Z HARVEST_SPLIT harvest ok withdraw_sig=5sGH1dDjPrppbytgeM6gW4J1q33kwBGo9eGaqmw1JwMiRpmwxa3vJVhBjat9UKz4G8dctysZ5TkEXQfAGHCBA7Ww
+2026-12-26T06:15:47Z HARVEST_SPLIT planned total=2275334361566 dev_cut=758444787188 (rounding favors burn)
+2026-12-26T06:15:48Z ABORT: unexpected failure (exit 1) at line 120: sig_of
+2026-12-26T06:15:48Z ABORT: unexpected failure (exit 1) at line 120: dev_sig="$(spl-token transfer "$MINT" "$(raw_to_ui "$dev_cut")" "$DEV_WALLET" --from "$VAULT" --fund-recipient --allow-unfunded-recipient | sig_of)"
