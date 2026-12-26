@@ -540,3 +540,6 @@
 2026-12-26T06:15:47Z HARVEST_SPLIT planned total=2275334361566 dev_cut=758444787188 (rounding favors burn)
 2026-12-26T06:15:48Z ABORT: unexpected failure (exit 1) at line 120: sig_of
 2026-12-26T06:15:48Z ABORT: unexpected failure (exit 1) at line 120: dev_sig="$(spl-token transfer "$MINT" "$(raw_to_ui "$dev_cut")" "$DEV_WALLET" --from "$VAULT" --fund-recipient --allow-unfunded-recipient | sig_of)"
+2026-12-26T13:27:53Z STATE=HARVEST_SPLIT supply=639223270 floor=300000000 buffer=227578 trigger=300227578 cur_fee=150bps up_fee=n/abps vault_raw=2275334361566 mint_withheld=0
+2026-12-26T13:27:53Z HARVEST_SPLIT resume inflight total=2275334361566 dev_cut=758444787188
+2026-12-26T13:27:56Z HARVEST_SPLIT ok total=2275334361566 burn=1516889574378 dev=758444787188 burn_sig=4Addy74BRXrEDYX9ZGv7vsS3oiABPbV2dQEprgMXCo3UxednjmX2T7dXEuEuJjaeCvRWeLeCqwGcqg7wZJNrPSRp dev_sig=4TucWSmkwNu3vt3wRSnAuM81A7yaVpLgZbNhgoC3DDUr7K3mvHDTkGKwFTxoKsMhFNEVioVFYnA1PV6HCwJkbUGo new_supply=639221753.990806678
