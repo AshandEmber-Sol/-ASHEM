@@ -546,3 +546,7 @@
 2026-12-26T22:05:04Z STATE=HARVEST_SPLIT supply=639221753 floor=300000000 buffer=227592 trigger=300227592 cur_fee=150bps up_fee=n/abps vault_raw=0 mint_withheld=0
 2026-12-26T22:05:04Z ABORT: unexpected failure (exit 1) at line 105: sig_of
 2026-12-26T22:05:04Z ABORT: unexpected failure (exit 1) at line 105: WSIG="$(spl-token withdraw-withheld-tokens "$VAULT" $srcs --include-mint | sig_of)"
+2026-12-27T06:01:32Z STATE=HARVEST_SPLIT supply=639221753 floor=300000000 buffer=226709 trigger=300226709 cur_fee=150bps up_fee=n/abps vault_raw=0 mint_withheld=0
+2026-12-27T06:01:54Z HARVEST_SPLIT harvest ok withdraw_sig=55Yms2dxZbpUbo6oPYAqqpiDU9MLCrL7K3Woe3LxogSznXMRmUQFdY2QMgsajQqtY3hhdbV9afDnB9tqu4JuguXo
+2026-12-27T06:01:54Z HARVEST_SPLIT planned total=86519171808 dev_cut=28839723936 (rounding favors burn)
+2026-12-27T06:01:59Z HARVEST_SPLIT ok total=86519171808 burn=57679447872 dev=28839723936 burn_sig=3YjkrWeRoWdA8F2ff8kt1Ns1nYjnXKqrHztTKtjtMfd3s43yDKH9RkexUgoVjNNnXnXWvWgQB87MGu5Aj9nXL53A dev_sig=Mt9pzdjrow3i9ezAKDPdpJ7QuSRwX2ni4n3YfZq66F1UnEKyf3xjX739rnLmUvWXzviFx4tnU7trNHe51oxC5Gk new_supply=639221696.311358806
