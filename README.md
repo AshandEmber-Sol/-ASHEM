@@ -1,12 +1,26 @@
 # Ash & Ember ($ASHEM)
 
+> **Status: live on Solana mainnet since 2026-07-26.** This repository runs the production token.
+
+| | |
+|---|---|
+| Network | Solana **mainnet-beta** |
+| Mint | [`BGRvzRVpdPvzHQXPax5MqERsxZLprvWVTvUzpUUUhXot`](https://solscan.io/token/BGRvzRVpdPvzHQXPax5MqERsxZLprvWVTvUzpUUUhXot) |
+| Deployed | 2026-07-26 ([deployment log](docs/MAINNET-DEPLOY-LOG.md), with every transaction) |
+| Trading pool | Raydium CPMM, ASHEM/SOL, open since 2026-09-07: [`HGbXLfdyadNCT591B3RYPVNBHvv9gVV3Eubg6uZ9WrR6`](https://www.geckoterminal.com/solana/pools/HGbXLfdyadNCT591B3RYPVNBHvv9gVV3Eubg6uZ9WrR6) |
+| Harvest and burn | Running on mainnet every 6 hours since 2026-08-10 ([workflow](.github/workflows/endgame-mainnet.yml), [ledger](state/mainnet/harvest-ledger.csv)) |
+| Current status page | [STATUS.md](STATUS.md) |
+
+The [`ashem-demo`](https://github.com/AshandEmber-Sol/ashem-demo) repository holds the website (https://ashem.xyz),
+which includes a practice demo on Solana devnet. The demo uses separate test tokens; it is not the $ASHEM token.
+
 Solana memecoin built on the Token-2022 program (spl-token-2022), using only native extensions — no Anchor, no custom contracts.
 
 Initial supply 1,000,000,000 | Decimals 9 | TransferFeeConfig extension (always exactly 1.5%, no per-transaction cap) | Circulating floor 300,000,000.
 
 Transparency: the Transfer Fee extension does NOT burn tokens by itself — it only withholds a percentage on each transfer. The actual burn is an explicit step executed by a script (fee harvest, burn, and automatic fee shutoff once the 300M floor is reached).
 
-Work in progress. Full documentation of commands, scripts, and the GitHub Action will keep being added to this repository.
+The commands, scripts, and GitHub Action that operate the token are all in this repository.
 
 ## Official links
 
@@ -25,7 +39,7 @@ A single public script runs the entire lifecycle of the burn mechanism,
 including its own termination. It runs on a cron (GitHub Actions). Each run reads
 the REAL on-chain state, derives a state, and executes at most ONE action:
 
-IDLE -> SET_FEE_ZERO -> WAIT_SWITCHOVER -> FINAL_HARVEST_BURN -> REVOKE_WITHDRAW -> REVOKE_FEE_CONFIG -> PUBLISH_PROOF -> DONE
+IDLE -> HARVEST_SPLIT -> SET_FEE_ZERO -> WAIT_SWITCHOVER -> FINAL_HARVEST_SPLIT -> REVOKE_WITHDRAW -> REVOKE_FEE_CONFIG -> PUBLISH_PROOF -> DONE
 
 - Dynamic buffer trigger: fee->0 is scheduled at supply <= 300M + (7-day average daily burn x 5 days), because the epoch switchover (~2-4.5 days on mainnet) leaves the burn still running. Documented fallback: DEFAULT_DAILY_BURN in the script while there's no history yet.
 - Idempotent: state is NEVER persisted locally; each run derives it from the mint. A run interrupted at any point resumes without duplicating burns or skipping revocations (tested: T4).
@@ -45,13 +59,18 @@ GitHub Actions secret (option a). Reasons: the workflow is auditable line by lin
 
 ### Automation (GitHub Actions)
 
-`.github/workflows/endgame.yml` runs `scripts/endgame.sh` every 6 hours (and on demand via workflow_dispatch):
+The script runs in two separate workflows, each every 6 hours:
 
-- Required configuration in repo Settings:
-  - Public variables: `ASHEM_MINT`, `ASHEM_VAULT`, `ASHEM_RPC_URL`
-  - Secret: `ASHEM_AUTHORITY_KEYPAIR` (JSON of the authority keypair; see "Key custody")
-- While the variables don't exist yet, the workflow skips execution with a clean exit (it can be committed before the network is configured).
-- Every run commits `state/` (supply history + decision/signature log) back to the repo: the full audit trail lives in git history.
+| Workflow | Network | Public state |
+|---|---|---|
+| [`endgame-mainnet.yml`](.github/workflows/endgame-mainnet.yml) | **Mainnet**, the real token | [`state/mainnet/`](state/mainnet) |
+| [`endgame.yml`](.github/workflows/endgame.yml) | Devnet, the website's practice demo | `state/` |
+
+- The mainnet workflow has been configured and running since 2026-08-10. Its settings live in the repository's `mainnet`
+  environment: public variables `ASHEM_MINT`, `ASHEM_VAULT` and `ASHEM_DEV_WALLET`, and secrets `ASHEM_AUTHORITY_KEYPAIR`
+  (see "Key custody"), `ASHEM_RPC_URL` and `ASHEM_INDEXER_RPC`.
+- The demo cannot trigger the mainnet workflow.
+- Every run commits its state directory (supply history + decision/signature log) back to the repo: the full audit trail lives in git history.
 - Solana CLI pinned to the version tested locally (v4.0.2).
 
 ### Fee split (1.0% burn / 0.5% dev)
@@ -65,13 +84,11 @@ Rounding rule (quotable): `dev_cut = floor(total/3)`, the remainder goes to `bur
 
 The dev wallet is a **destination, not an authority**: it signs nothing, has no power over the mint, only receives. No new key was introduced by the split (it uses the existing withdraw-withheld authority). The transfer to the dev pays the 1.5% like any holder (Token-2022 doesn't exempt accounts); the burn is fee-free, so supply drops by exactly `burn_cut`. Once the endgame is reached (0% fee + keys revoked), the flow to the dev dies along with the burn.
 
-Every harvest is logged in `state/harvest-ledger.csv` (`ts,total,burn_cut,dev_cut,burn_sig,dev_sig`), so anyone can add up how much has been burned vs. how much has gone to the dev, without trusting anyone.
+Every mainnet harvest is logged in [`state/mainnet/harvest-ledger.csv`](state/mainnet/harvest-ledger.csv) (`ts,total,burn_cut,dev_cut,burn_sig,dev_sig`), so anyone can add up how much has been burned vs. how much has gone to the dev, without trusting anyone.
 
 State machine states: `IDLE -> HARVEST_SPLIT -> SET_FEE_ZERO -> WAIT_SWITCHOVER -> FINAL_HARVEST_SPLIT -> REVOKE_WITHDRAW -> REVOKE_FEE_CONFIG -> PUBLISH_PROOF -> DONE`.
 
 **RPC requirement:** the harvest step uses `getProgramAccounts` to enumerate accounts with withheld fees. Public RPCs (devnet and mainnet) block that query against the Token-2022 program, so an indexer RPC (e.g., Helius) is required in the `ASHEM_INDEXER_RPC` variable (secret). All other operations use the normal RPC (`ASHEM_RPC_URL`).
-
-Additional required config in repo Settings: public variable `ASHEM_DEV_WALLET` and secret `ASHEM_INDEXER_RPC`.
 
 **CRITICAL — the vault wallet:** `ASHEM_VAULT` must be a DEDICATED token account, empty at the start, used ONLY to collect fees. It must NEVER be the treasury or any account with a real balance: harvest+split sweeps the vault's entire balance. As a safeguard, the script aborts without moving anything if a single harvest would move more than 10% of supply (likely misconfiguration).
 

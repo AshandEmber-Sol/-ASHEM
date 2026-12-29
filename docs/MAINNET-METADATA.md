@@ -1,14 +1,17 @@
 # On-chain token metadata — mainnet procedure
 
-Status: not yet run on mainnet. Verified on devnet: the metadata flow on rehearsal mint
+**Status: executed on mainnet on 2026-07-26.** The token is live at `BGRvzRVpdPvzHQXPax5MqERsxZLprvWVTvUzpUUUhXot`; every transaction is in the
+[deployment log](MAINNET-DEPLOY-LOG.md). The rest of this page is the procedure as written before the deployment.
+
+Verified beforehand on devnet: the metadata flow on rehearsal mint
 `6Y2EHSvhZyzJE6wESZcAKtKzKX37Ex3DgY1JMTipM3Cd` (2026-07-15), and the transfer-fee configuration
 (150 bps, uncapped) on rehearsal mint `LhghiS2pAdbbCK4hR97sRAnPkvbHWoiXrPdqdeQDDBH` (2026-07-17).
 
 ## Why native Token-2022 metadata, not classic Metaplex
 
-The current devnet mint (`H6cpRwEW8AxQwfWnP4iun2jWgCP2Smdn2zprMFtHuvUu`) was created without the
+The demo's devnet mint (`H6cpRwEW8AxQwfWnP4iun2jWgCP2Smdn2zprMFtHuvUu`) was created without the
 Metadata Pointer extension, so it can't use native metadata — that's a dead end specific to that
-mint. For the **mainnet mint (not created yet)**, use the native Token-2022 Metadata Pointer +
+mint. For the **mainnet mint** (created on 2026-07-26 this way), use the native Token-2022 Metadata Pointer +
 Token Metadata extension instead of classic Metaplex Token Metadata:
 
 - No external program or separate account — the metadata lives inside the mint itself. Consistent

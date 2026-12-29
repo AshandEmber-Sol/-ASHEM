@@ -1,5 +1,11 @@
 # $ASHEM — Fee Split (1.0% burn / 0.5% dev): implemented and verified
 
+> **Update: the split runs on Solana mainnet.** It has been active since 2026-08-10, and every harvest is in
+> [`state/mainnet/harvest-ledger.csv`](state/mainnet/harvest-ledger.csv). The rest of this page is the original
+> engineering report of 2026-07-10, written before the mainnet deployment. Its dev wallet is the devnet one; the mainnet
+> dev wallet is `Cxa9MZvh3Hd41Qcrs1zqeBi1Q14mDicnDQHvAorXDv9H`. Line numbers may have changed since.
+> Current status: [STATUS.md](STATUS.md).
+
 **From:** Claude Code session · **Date:** 2026-07-10 · **Commit:** 0286492 on main
 **Depends on:** prior infrastructure (harvest + state machine). This was a modification to the harvest plus a corrected gap, not a redesign.
 
@@ -46,4 +52,4 @@ Quotable line: "the mechanism cannot move more than 10% of supply per cycle — 
 
 Every harvest is logged in `state/harvest-ledger.csv` (`ts, total, burn_cut, dev_cut, burn_sig, dev_sig`), committed by the workflow bot. Anyone can add up how much has been burned vs. how much has gone to the dev, without trusting the repo.
 
-**Status:** committed and tested on devnet. No technical blockers for the "total burn -> split" content patch.
+**Status at the time (2026-07-10):** committed and tested on devnet. No technical blockers for the "total burn -> split" content patch.

@@ -198,7 +198,9 @@ The off-chain guard that operates the burn (`scripts/endgame.sh`, described in
   [`state/mainnet/endgame-health.md`](../state/mainnet/endgame-health.md) and commits it back to
   this repo — the full history is auditable in git, and the runs themselves are public under the
   repo's **Actions** tab.
-- **Pre-liquidity behavior:** until liquidity exists and transfers start generating fees, the guard
+- **Update, 2026-09-07:** the ASHEM/SOL pool opened on Raydium (`HGbXLfdyadNCT591B3RYPVNBHvv9gVV3Eubg6uZ9WrR6`). The guard has been
+  harvesting and burning fees since September 2026; see [`harvest-ledger.csv`](../state/mainnet/harvest-ledger.csv).
+- **Pre-liquidity behavior (before 2026-09-07):** until liquidity exists and transfers start generating fees, the guard
   has nothing to harvest, so every run reports `STATE=IDLE` with `supply=1,000,000,000` and
   `vault=0`. This is the expected state, not an anomaly — the burn only starts moving once the token
   trades.
