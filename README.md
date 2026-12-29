@@ -8,6 +8,17 @@ Transparency: the Transfer Fee extension does NOT burn tokens by itself — it o
 
 Work in progress. Full documentation of commands, scripts, and the GitHub Action will keep being added to this repository.
 
+## Official links
+
+- Website: https://ashem.xyz
+- X: https://x.com/ashembersol
+- Discord: https://discord.gg/x2EXHsztxp
+- Reddit: https://www.reddit.com/r/AshAndEmber/
+- GitHub: https://github.com/AshandEmber-Sol
+- Mint: [`BGRvzRVpdPvzHQXPax5MqERsxZLprvWVTvUzpUUUhXot`](https://solscan.io/token/BGRvzRVpdPvzHQXPax5MqERsxZLprvWVTvUzpUUUhXot)
+
+Anything not on this list is not us.
+
 ## Automated endgame (scripts/endgame.sh)
 
 A single public script runs the entire lifecycle of the burn mechanism,
@@ -64,18 +75,24 @@ Additional required config in repo Settings: public variable `ASHEM_DEV_WALLET` 
 
 **CRITICAL — the vault wallet:** `ASHEM_VAULT` must be a DEDICATED token account, empty at the start, used ONLY to collect fees. It must NEVER be the treasury or any account with a real balance: harvest+split sweeps the vault's entire balance. As a safeguard, the script aborts without moving anything if a single harvest would move more than 10% of supply (likely misconfiguration).
 
-## Monthly bucket B mechanism (scripts/bucket-b-prep.sh)
+## Treasury allocation and the Ember Reserve
 
-The treasury's undistributed supply is fully allocated across three buckets, all verifiable on-chain:
+After the 2026-09-07 launch, the treasury's undistributed supply was split into three parts, all verifiable on-chain:
 
-- **Bucket A — burned upfront:** 350,000,000 $ASHEM burned, irreversible (supply 1B → ~650M).
-- **Bucket B — monthly reserve:** 500,000,000 $ASHEM in a dedicated, watch-only reserve
-  (`2vPwdFBLHBriu53vZ9c6fKidtMbdmLssKDB6Xpo4TJSW`) whose only sanctioned outputs are burns
-  and Burn&Earn-locked liquidity — never a sellable wallet.
-- **Bucket C — operational:** ~30,000,000 $ASHEM
-  (`Adwbuucngmsh6ASpjk2vQBtnGMkYASCLiDUehAhikTQb`), the only freely-movable portion.
+- **Burned upfront:** 350,000,000 $ASHEM, irreversible.
+- **Ember Reserve:** 500,000,000 $ASHEM allocated (492,500,000 received after the 1.5% transfer fee) to
+  `2vPwdFBLHBriu53vZ9c6fKidtMbdmLssKDB6Xpo4TJSW`. Its only purpose is to add locked liquidity
+  (Burn & Earn) or to be burned.
+- **Operational wallet:** ~30,000,000 $ASHEM (`Adwbuucngmsh6ASpjk2vQBtnGMkYASCLiDUehAhikTQb`).
 
-`scripts/bucket-b-prep.sh` reads on-chain supply and Ember Reserve state, enforces the 300M floor
-and a per-cycle circuit breaker, and prepares the monthly treasury action (burn or locked-liquidity
-add). Read-only compute; all signing happens on hardware wallets — no keys in CI.
-Ledger: `state/bucket-b-ledger.csv`.
+On 2026-12-27, 459,000,000 $ASHEM from the Reserve were placed in a non-cancelable
+[Streamflow vesting contract](https://app.streamflow.finance/contract/solana/mainnet/6c8C5S5gohRXNkZBpUh9Lzg2UMwFUaihpUKL6xHgSt2b),
+released weekly over 104 weeks. Tokens unlock weekly; liquidity additions depend on matching-asset
+availability and are reported after execution.
+
+**[Ember Reserve Policy](docs/EMBER-RESERVE-POLICY.md)** is the document of record: what the contract
+enforces, what it doesn't, and every address involved.
+
+The original plan was a monthly burn prepared with `scripts/bucket-b-prep.sh`. Weekly liquidity additions
+replaced it in September 2026, and the script is not part of the current process. It stays in the
+repository for reference; it signs nothing and holds no keys.
