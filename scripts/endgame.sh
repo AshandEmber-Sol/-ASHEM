@@ -91,13 +91,26 @@ withheld_sources() {
   jq -r '.result[] | select([.account.data.parsed.info.extensions[]? | select(.extension=="transferFeeAmount") | (.state.withheldAmount // 0 | tonumber)] | add > 0) | .pubkey'
 }
 
+# A confirmed tx can be followed by a stale balance read (another RPC node answering
+# a moment behind; prod run 2026-12-29 reported "vault not drained" after a burn that
+# had landed). Re-read until the balance drops below $1; prints the last value read.
+vault_below() {
+  local limit="$1" v n
+  for n in 1 2 3 4 5 6 7 8; do
+    v="$(acct_raw "$VAULT")"
+    if (( v < limit )); then break; fi
+    sleep "${SETTLE_SLEEP:-3}"
+  done
+  printf '%s' "$v"
+}
+
 # harvest all withheld into the vault, then split it 2/3 burn : 1/3 dev.
 # Idempotent: uses state/split-inflight for the plan and the on-chain vault
 # balance as the source of truth for which move still needs doing.
 do_split() {
-  local ctx="$1" srcs vraw total dev_cut dev_sig burn_sig burn_amt dev_amt
+  local ctx="$1" srcs vraw total dev_cut dev_sig burn_sig burn_amt dev_amt done_dev="" done_burn=""
   if [[ -f "$INFLIGHT" ]]; then
-    read -r total dev_cut _ < "$INFLIGHT"
+    read -r total dev_cut done_dev done_burn _ < "$INFLIGHT"
     log "$ctx resume inflight total=$total dev_cut=$dev_cut"
   else
     srcs="$(withheld_sources || true)"
@@ -115,9 +128,13 @@ do_split() {
 
   # 1/3 to dev. Idempotent: the vault balance == total iff the dev move has not
   # happened yet (a nonzero transfer strictly lowers it); a resumed run skips it.
-  vraw="$(acct_raw "$VAULT")"; dev_sig=already
-  if (( dev_cut > 0 )) && [[ "$vraw" -eq "$total" ]]; then
+  # A signature already saved in the plan also proves the move is done.
+  vraw="$(acct_raw "$VAULT")"; dev_sig="${done_dev:-already}"
+  if (( dev_cut > 0 )) && [[ -z "$done_dev" && "$vraw" -eq "$total" ]]; then
     dev_sig="$(spl-token transfer "$MINT" "$(raw_to_ui "$dev_cut")" "$DEV_WALLET" --from "$VAULT" --fund-recipient --allow-unfunded-recipient | sig_of)"
+    printf '%s %s %s\n' "$total" "$dev_cut" "$dev_sig" > "$INFLIGHT"
+    vraw="$(vault_below "$total")"
+    (( vraw < total )) || { log "ERROR: $ctx dev transfer not visible yet (vault=$vraw) - next run resumes"; exit 1; }
   fi
 
   # Burn EVERYTHING remaining with the ALL keyword: exact, no decimal/f64 round-trip.
@@ -125,12 +142,16 @@ do_split() {
   # left the vault undrained (prod run #37). Any dust the dev transfer rounded off stays
   # here and is burned - "rounding always favors the burn". burn_amt/dev_amt are the REAL
   # on-chain amounts, so the ledger reflects reality and burn_amt + dev_amt == total.
-  burn_amt="$(acct_raw "$VAULT")"; dev_amt=$(( total - burn_amt )); burn_sig=already
+  burn_amt="$vraw"; dev_amt=$(( total - burn_amt )); burn_sig="${done_burn:-already}"
   if (( burn_amt > 0 )); then
     burn_sig="$(spl-token burn "$VAULT" ALL | sig_of)"
+    printf '%s %s %s %s\n' "$total" "$dev_cut" "$dev_sig" "$burn_sig" > "$INFLIGHT"
+    vraw="$(vault_below 1)"
+  else
+    # Resumed after both moves landed: the empty vault can't tell them apart, the plan can.
+    dev_amt="$dev_cut"; burn_amt=$(( total - dev_cut ))
   fi
 
-  vraw="$(acct_raw "$VAULT")"
   [[ "${vraw:-0}" -eq 0 ]] || { log "ERROR: $ctx vault not drained (=$vraw)"; exit 1; }
   rm -f "$INFLIGHT"
   echo "$(date -u +%FT%TZ),$total,$burn_amt,$dev_amt,$burn_sig,$dev_sig" >> "$LEDGER"
