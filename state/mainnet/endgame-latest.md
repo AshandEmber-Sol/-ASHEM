@@ -7,15 +7,15 @@ truncamiento por tamaño; el historial completo append-only vive en
 
 ---
 
-## Endgame health — 2026-12-29T20:10:42Z
+## Endgame health — 2026-12-30T06:51:22Z
 
-**Semáforo:** 🟡
-**Run revisado:** https://github.com/AshandEmber-Sol/-ASHEM/actions/runs/52603946003
-**Harvest:** OK — total=875400447 burn=583600298 dev=291800149 (2/3:1/3, residuo→quema); ledger +1 fila (sin duplicados)
+**Semáforo:** 🟢
+**Run revisado:** https://github.com/AshandEmber-Sol/-ASHEM/actions/runs/52697985058
+**Harvest:** OK — total=4377003 burn=2918002 dev=1459001 (2/3:1/3, residuo→quema); ledger +1 fila (sin duplicados)
 **Circuit breaker:** OK — el mayor harvest del ciclo fue 0.0000% del supply (cap 10%)
-**Buffer dinámico:** 634529432 vs 303637645 (300M + buffer 3637645) — disparado: no
+**Buffer dinámico:** 634529432 vs 303729768 (300M + buffer 3729768) — disparado: no
 **Máquina de estados:** HARVEST_SPLIT (sin cambio de estado)
-**Idempotencia:** recuperación detectada — HARVEST_SPLIT resume inflight total=875400447 dev_cut=291800149
-**Indexador:** ~1 llamada(s) getProgramAccounts (derivado del estado, sin contador vivo)
+**Idempotencia:** OK — sin split en vuelo, vault drenado a 0
+**Indexador:** ~2 llamada(s) getProgramAccounts (derivado del estado, sin contador vivo)
 **Anomalía vs. falla de harvest conocida:** N/A
-**Detalle libre:** cur_fee=150bps up_fee=n/abps vault_raw=0 mint_withheld=0; acumulado quemado=15470566688307726 dev=7735283344153846 (base units). Notas 🟡: run retomó un split en vuelo (resume inflight); verificar que no duplicó ni saltó.
+**Detalle libre:** cur_fee=150bps up_fee=n/abps vault_raw=0 mint_withheld=0; acumulado quemado=15470566691225728 dev=7735283345612847 (base units).

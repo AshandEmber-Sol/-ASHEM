@@ -573,3 +573,7 @@
 2026-12-29T20:10:42Z STATE=HARVEST_SPLIT supply=634529432 floor=300000000 buffer=3637645 trigger=303637645 cur_fee=150bps up_fee=n/abps vault_raw=0 mint_withheld=0
 2026-12-29T20:10:42Z HARVEST_SPLIT resume inflight total=875400447 dev_cut=291800149
 2026-12-29T20:10:42Z HARVEST_SPLIT ok total=875400447 burn=583600298 dev=291800149 burn_sig=3UtyJnZoVAqVepHWkZTegiEA5FrSw5tZG489keqJyM9fFSHfevYokXvkDBKvPp5FoSBGwXugKUnKDwcaKaySg7QQ dev_sig=2H3UGv4oasjzgLvVEZuGoWcLUZXsrywr21iyBJLgyLzqeX46TPVreubCwDQP8fKgTieS91TTW235UYevwpwAojDj new_supply=634529432.326692273
+2026-12-30T06:51:22Z STATE=HARVEST_SPLIT supply=634529432 floor=300000000 buffer=3729768 trigger=303729768 cur_fee=150bps up_fee=n/abps vault_raw=0 mint_withheld=0
+2026-12-30T06:51:30Z HARVEST_SPLIT harvest ok withdraw_sig=22jZhbsePmkonpGHd6fn9tkEvmm5KZUtgJHvCVuJH7FYprVzbMor3hyZKeJo1bB972Ghg34bsgSGfscms48AmfPb
+2026-12-30T06:51:30Z HARVEST_SPLIT planned total=4377003 dev_cut=1459001 (rounding favors burn)
+2026-12-30T06:51:33Z HARVEST_SPLIT ok total=4377003 burn=2918002 dev=1459001 burn_sig=5QAJqwufmnCBZrbGCmxSthiM3B2mq7vgKLipX5oAAezt2UX34JPWK1pxXvcuzzugKVoTvfs1cCuBSfWHyh8XHxsw dev_sig=2VYpPcfc672HC4w5hqt2ZF4GMYnX3PE1wdwfk77nTNUGTZAXa2d3txzbjhUpLvdExoAX9ngA2VfNmfYzFEyt8xtq new_supply=634529432.323774271
