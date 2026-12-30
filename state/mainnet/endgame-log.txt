@@ -577,3 +577,7 @@
 2026-12-30T06:51:30Z HARVEST_SPLIT harvest ok withdraw_sig=22jZhbsePmkonpGHd6fn9tkEvmm5KZUtgJHvCVuJH7FYprVzbMor3hyZKeJo1bB972Ghg34bsgSGfscms48AmfPb
 2026-12-30T06:51:30Z HARVEST_SPLIT planned total=4377003 dev_cut=1459001 (rounding favors burn)
 2026-12-30T06:51:33Z HARVEST_SPLIT ok total=4377003 burn=2918002 dev=1459001 burn_sig=5QAJqwufmnCBZrbGCmxSthiM3B2mq7vgKLipX5oAAezt2UX34JPWK1pxXvcuzzugKVoTvfs1cCuBSfWHyh8XHxsw dev_sig=2VYpPcfc672HC4w5hqt2ZF4GMYnX3PE1wdwfk77nTNUGTZAXa2d3txzbjhUpLvdExoAX9ngA2VfNmfYzFEyt8xtq new_supply=634529432.323774271
+2026-12-30T19:44:14Z STATE=HARVEST_SPLIT supply=634529432 floor=300000000 buffer=3645958 trigger=303645958 cur_fee=150bps up_fee=n/abps vault_raw=0 mint_withheld=0
+2026-12-30T19:44:16Z HARVEST_SPLIT harvest ok withdraw_sig=5bfu5SRArzMMQTdXqPRotmABtJP6kzD9dyGbQzDLbQPBC2e9kz2E9FVqxr8CJG6HzM6t1LFEJiB3epap7VAw5roX
+2026-12-30T19:44:16Z HARVEST_SPLIT planned total=21886 dev_cut=7295 (rounding favors burn)
+2026-12-30T19:44:21Z HARVEST_SPLIT ok total=21886 burn=14591 dev=7295 burn_sig=4eWybYNuu6AKie86fqWNF5Lj95VM8L8QWHLSbWhGEe8s3BB4hoH29bH392dGzCobtwamKpMYoHvbwjFyx8cCMVPn dev_sig=42p8CnB4DkZyvp2GrhnXmaMgrhMEDDoCtduiGeBBPTEyMb6TS9Si2kv3dws45ANVk7Q7gGaLshvKNAquhbCCjnci new_supply=634529432.32375968
