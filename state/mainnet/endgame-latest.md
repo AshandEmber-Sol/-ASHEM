@@ -7,15 +7,15 @@ truncamiento por tamaño; el historial completo append-only vive en
 
 ---
 
-## Endgame health — 2026-12-31T19:59:33Z
+## Endgame health — 2027-01-01T07:16:22Z
 
 **Semáforo:** 🟢
-**Run revisado:** https://github.com/AshandEmber-Sol/-ASHEM/actions/runs/53029464128
+**Run revisado:** https://github.com/AshandEmber-Sol/-ASHEM/actions/runs/53105665352
 **Harvest:** OK — total=1 burn=1 dev=0 (2/3:1/3, residuo→quema); ledger +1 fila (sin duplicados)
 **Circuit breaker:** OK — el mayor harvest del ciclo fue 0.0000% del supply (cap 10%)
-**Buffer dinámico:** 634529432 vs 303807301 (300M + buffer 3807301) — disparado: no
+**Buffer dinámico:** 634529432 vs 303833731 (300M + buffer 3833731) — disparado: no
 **Máquina de estados:** HARVEST_SPLIT (sin cambio de estado)
 **Idempotencia:** OK — sin split en vuelo, vault drenado a 0
 **Indexador:** ~2 llamada(s) getProgramAccounts (derivado del estado, sin contador vivo)
 **Anomalía vs. falla de harvest conocida:** N/A
-**Detalle libre:** cur_fee=150bps up_fee=n/abps vault_raw=0 mint_withheld=0; acumulado quemado=15470566691240396 dev=7735283345620178 (base units).
+**Detalle libre:** cur_fee=150bps up_fee=n/abps vault_raw=1 mint_withheld=0; acumulado quemado=15470566691240396 dev=7735283345620178 (base units).

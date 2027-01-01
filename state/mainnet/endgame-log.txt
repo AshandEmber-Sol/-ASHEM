@@ -589,3 +589,6 @@
 2026-12-31T19:59:35Z HARVEST_SPLIT harvest ok withdraw_sig=3ue69FdBnzd6cLamUJKmrF8bvjxuehaur7inhigmSE9vkKvjqbL4eoJDm4fucq2A7J5h52nWHjmSPfSXs1DK38mi
 2026-12-31T19:59:36Z HARVEST_SPLIT planned total=1 dev_cut=0 (rounding favors burn)
 2026-12-31T19:59:36Z HARVEST_SPLIT ok total=1 burn=1 dev=0 burn_sig=already dev_sig=already new_supply=634529432.323759606
+2027-01-01T07:16:22Z STATE=HARVEST_SPLIT supply=634529432 floor=300000000 buffer=3833731 trigger=303833731 cur_fee=150bps up_fee=n/abps vault_raw=1 mint_withheld=0
+2027-01-01T07:16:22Z HARVEST_SPLIT planned total=1 dev_cut=0 (rounding favors burn)
+2027-01-01T07:16:23Z HARVEST_SPLIT ok total=1 burn=1 dev=0 burn_sig=5S9zUiQg7oKtRKBAZxk5arKMy9EgRwPskWVg9WyFneYjhkLmuJVYexpdNg1QrYGRMhdpXjBAMrstCePTSbH2Lzgf dev_sig=already new_supply=634529432.323759605
