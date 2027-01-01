@@ -592,3 +592,7 @@
 2027-01-01T07:16:22Z STATE=HARVEST_SPLIT supply=634529432 floor=300000000 buffer=3833731 trigger=303833731 cur_fee=150bps up_fee=n/abps vault_raw=1 mint_withheld=0
 2027-01-01T07:16:22Z HARVEST_SPLIT planned total=1 dev_cut=0 (rounding favors burn)
 2027-01-01T07:16:23Z HARVEST_SPLIT ok total=1 burn=1 dev=0 burn_sig=5S9zUiQg7oKtRKBAZxk5arKMy9EgRwPskWVg9WyFneYjhkLmuJVYexpdNg1QrYGRMhdpXjBAMrstCePTSbH2Lzgf dev_sig=already new_supply=634529432.323759605
+2027-01-01T20:05:18Z STATE=HARVEST_SPLIT supply=634529432 floor=300000000 buffer=3568773 trigger=303568773 cur_fee=150bps up_fee=n/abps vault_raw=0 mint_withheld=0
+2027-01-01T20:05:24Z HARVEST_SPLIT harvest ok withdraw_sig=2eBcL8uBfeUUGpZpDL4SffhXYbKjXwur9pADLEUyFqZwjDjys1n6xvzhJ2G8NtyPx4Fy52muMscWKYVa3RsDFGHQ
+2027-01-01T20:05:24Z HARVEST_SPLIT planned total=2766175735915 dev_cut=922058578638 (rounding favors burn)
+2027-01-01T20:05:28Z HARVEST_SPLIT ok total=2766175735915 burn=1844117157277 dev=922058578638 burn_sig=3Ma6yeP9aUGuMpkBhUQkh9Mx6wZ81MZiTVsbQ9kogAnD9yzJoqbx7izQkfhXJxu8Udn9xqVmP6jssGqKpKqHtADR dev_sig=gmpWFXeva2GaBcaRc3frKLPMcikAbUcDDk7HSHDrDoFF28e1XC3tJ2utNiwZZW5jysLnjymnkgzdBhJNsZHmwen new_supply=634527588.206602328
