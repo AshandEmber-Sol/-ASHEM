@@ -10,6 +10,12 @@ The Ember Reserve (`2vPwdFBLHBriu53vZ9c6fKidtMbdmLssKDB6Xpo4TJSW`) held 467,689,
 
 **Tokens unlock weekly. Liquidity additions depend on matching-asset availability and are reported after execution.**
 
+**Discretionary purchases.** The team may, at its sole discretion, acquire $ASHEM from the official liquidity pool to pair with SOL for liquidity additions. Any tokens acquired for this purpose are added back to the pool and locked via Burn & Earn. There is no set amount, schedule, or commitment to make purchases; they may not occur or may stop at any time.
+
+These are operational team transactions, not organic market demand, and are published after execution with their transaction hash. While not intended to support price or generate trading volume, any swap in a liquidity pool affects price and pool activity metrics, which can include whether data sites index the pool.
+
+**Log:** On 2027-01-01, the operational wallet executed a 0.01 SOL swap to try to get the pool indexed (`6ksoPHc1UzszCoucLF3etz9UZNyb5AUoSpb4N4H5DxUAifezvSeKrRnhUiyHUrNZsUAs9H9mHStcoYXoVN5xfMr`).
+
 **What the contract enforces, and what it doesn't.** The contract enforces the pace: nothing unlocks early, and unclaimed weeks stay in the contract. Once a week is unlocked, Fee-Key can claim it, then or later. Using it only for liquidity or burns is our commitment, and you can check it: every claim will be published with the transactions that used it.
 
 **What this is not.** A reserve lock is not locked liquidity, and it doesn't remove every risk. It makes the largest holder slow, scheduled and public.
@@ -25,4 +31,4 @@ The Ember Reserve (`2vPwdFBLHBriu53vZ9c6fKidtMbdmLssKDB6Xpo4TJSW`) held 467,689,
 - Debited from the Reserve: 466,875,228.43 $ASHEM, including the 1.5% transfer fee (7,003,128.43, harvested by the guard) and Streamflow's fee
 - Schedule: linear, weekly, 4,413,461.54 $ASHEM per week, from 2026-12-27 17:55 UTC to 2028-12-24 17:55 UTC. First unlock: 2027-01-03 17:55 UTC.
 
-*Published: 2026-12-26. Updated: 2026-12-27 (vesting executed), 2026-12-29 (corrected: an earlier version said nobody can change the recipient). Changes to this policy are made only by new commits to this file, so its full history is public.*
+*Published: 2026-12-26. Updated: 2026-12-27 (vesting executed), 2026-12-29 (corrected: an earlier version said nobody can change the recipient), 2027-01-02 (added: discretionary purchases). Changes to this policy are made only by new commits to this file, so its full history is public.*
